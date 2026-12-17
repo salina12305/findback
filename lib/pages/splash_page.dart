@@ -4,8 +4,10 @@ import 'package:findback/pages/onboarding1_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
+
 class SplashScreenPage extends StatefulWidget {
   const new({super.key});
+  
 
   @override
   State<SplashScreenPage> createState() => _SplashScreenPageState();
