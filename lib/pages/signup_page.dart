@@ -1,48 +1,66 @@
-
-
 import 'package:findback/pages/adminlogin_page.dart';
 import 'package:findback/pages/login_page.dart';
+import 'package:findback/widget/app_form_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
 class SignupPage extends StatefulWidget {
-  const new({super.key});
+  const SignupPage({super.key});
 
   @override
   State<SignupPage> createState() => _SignupPageState();
 }
 
 class _SignupPageState extends State<SignupPage> {
-  //variable declare
+  // variable declare
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
       TextEditingController();
   final _globalkey = GlobalKey<FormState>();
+
   bool isEducation = true;
   bool isObscurePassword = true;
   bool isObscureConfirm = true;
   bool agreeTerms = false;
 
-  String selectedSchool = "Softwarica College";
+  String? selectedSchool;
   String? selectedCampus;
 
-  final List<String> schools = [
-    "Softwarica College",
-    "Sunway College",
-    "Islington College",
+  final schools = [
+    const DropdownMenuItem(
+      value: 'Softwarica College',
+      child: Text('Softwarica College', overflow: TextOverflow.ellipsis),
+    ),
+    const DropdownMenuItem(
+      value: 'Sunway College',
+      child: Text('Sunway College', overflow: TextOverflow.ellipsis),
+    ),
+    const DropdownMenuItem(
+      value: 'Islington College',
+      child: Text('Islington College', overflow: TextOverflow.ellipsis),
+    ),
   ];
 
-  final List<String> campuses = [
-    "Dillibazar Campus",
-    "Maitidevi Campus",
-    "Kathmandu Main",
+  final campuses = [
+    const DropdownMenuItem(
+      value: 'Dillibazar',
+      child: Text('Dillibazar', overflow: TextOverflow.ellipsis),
+    ),
+    const DropdownMenuItem(
+      value: 'Maitidevi',
+      child: Text('Maitidevi', overflow: TextOverflow.ellipsis),
+    ),
+    const DropdownMenuItem(
+      value: 'Kathmandu Main',
+      child: Text('Kathmandu Main', overflow: TextOverflow.ellipsis),
+    ),
   ];
 
   final _gap = const SizedBox(height: 8);
 
-  //colors
+  // colors
   static const Color _brandPurple = Color(0xFF6B4272);
   static const Color _adminCardBg = Color(0xFFF1ECF3);
 
@@ -51,10 +69,11 @@ class _SignupPageState extends State<SignupPage> {
     fullNameController.dispose();
     emailController.dispose();
     passwordController.dispose();
+    confirmPasswordController.dispose();
     super.dispose();
   }
 
-  //signup function
+  // signup function
   void _signUp() {
     if (!_globalkey.currentState!.validate()) return;
     if (!agreeTerms) {
@@ -83,7 +102,7 @@ class _SignupPageState extends State<SignupPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     "JOIN YOUR ORGANIZATION",
                     style: TextStyle(
                       fontSize: 12,
@@ -97,7 +116,7 @@ class _SignupPageState extends State<SignupPage> {
                     "Create your account",
                     style: TextStyle(
                       fontSize: 30,
-                      fontWeight: .bold,
+                      fontWeight: FontWeight.bold,
                       color: Color(0xFF1E1E1E),
                     ),
                   ),
@@ -110,7 +129,7 @@ class _SignupPageState extends State<SignupPage> {
                   const Divider(height: 1, color: Color(0xFFE5E5E5)),
                   const SizedBox(height: 14),
 
-                  //organization type tabs
+                  // organization type tabs
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -187,161 +206,108 @@ class _SignupPageState extends State<SignupPage> {
                   const Divider(height: 1, color: Color(0xFFE5E5E5)),
                   const SizedBox(height: 16),
 
-                  //school & campus dropdowns
+                  // school & campus dropdowns
                   Row(
                     children: [
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              isEducation
-                                  ? "School / college / universities"
-                                  : "Company / organization",
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: .bold,
-                                color: Color(0xFF1E1E1E),
-                              ),
-                            ),
-                            _gap,
-                            DropdownButtonFormField<String>(
-                              value: selectedSchool,
-                              isExpanded: true,
-                              icon: const Icon(
-                                Icons.keyboard_arrow_down,
-                                size: 20,
-                                color: Color(0xFF666666),
-                              ),
-                              style: const TextStyle(
+                        child: AppFormField(
+                          label: isEducation
+                              ? "School / college / universities"
+                              : "Company / organization",
+                          child: DropdownButtonFormField<String>(
+                            value: selectedSchool,
+                            isExpanded: true,
+                            items: schools,
+                            hint: const Text(
+                              "Select campus",
+                              style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF666666),
                               ),
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 12,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFD9D9D9),
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: BorderSide(color: _brandPurple),
-                                ),
-                              ),
-                              items: schools
-                                  .map(
-                                    (item) => DropdownMenuItem(
-                                      value: item,
-                                      child: Text(
-                                        item,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (value) {
-                                setState(() {
-                                  selectedSchool = value!;
-                                });
-                              },
                             ),
-                          ],
+                            icon: const Icon(
+                              Icons.keyboard_arrow_down,
+                              size: 20,
+                              color: Color(0xFF666666),
+                            ),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: Color(0xFF666666),
+                            ),
+                            decoration: buildFieldDecoration(
+                              hintText: "Select campus",
+                              brandPurple: _brandPurple,
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 12,
+                              ),
+                            ),
+                            onChanged: (value) {
+                              setState(() {
+                                selectedSchool = value;
+                              });
+                            },
+                            validator: (value) {
+                              if (value == null) {
+                                return "Select school";
+                              }
+                              return null;
+                            },
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              isEducation
-                                  ? "Campus / location"
-                                  : "Office / location",
-                              style: const TextStyle(
-                                fontSize: 12,
-                                fontWeight: .bold,
-                                color: Color(0xFF1E1E1E),
-                              ),
-                            ),
-                            _gap,
-                            DropdownButtonFormField<String>(
-                              value: selectedCampus,
-                              isExpanded: true,
-                              hint: const Text(
-                                "Select campus",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Color(0xFF666666),
-                                ),
-                              ),
-                              icon: const Icon(
-                                Icons.keyboard_arrow_down,
-                                size: 20,
-                                color: Color(0xFF666666),
-                              ),
-                              style: const TextStyle(
+                        child: AppFormField(
+                          label: isEducation ? "Location" : "Office / location",
+                          child: DropdownButtonFormField<String>(
+                            value: selectedCampus,
+                            isExpanded: true,
+                            items: campuses,
+                            hint: const Text(
+                              "Select location",
+                              style: TextStyle(
                                 fontSize: 13,
                                 color: Color(0xFF666666),
                               ),
-                              decoration: InputDecoration(
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 12,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFD9D9D9),
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: BorderSide(color: _brandPurple),
-                                ),
-                              ),
-                              items: campuses
-                                  .map(
-                                    (item) => DropdownMenuItem(
-                                      value: item,
-                                      child: Text(
-                                        item,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                  )
-                                  .toList(),
-                              onChanged: (value) {
-                                setState(() {
-                                  selectedCampus = value;
-                                });
-                              },
-                              validator: (value) {
-                                if (value == null) {
-                                  return "Select campus";
-                                }
-                                return null;
-                              },
                             ),
-                          ],
+                            icon: const Icon(
+                              Icons.keyboard_arrow_down,
+                              size: 20,
+                              color: Color(0xFF666666),
+                            ),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: Color(0xFF666666),
+                            ),
+                            decoration: buildFieldDecoration(
+                              hintText: "Select location",
+                              brandPurple: _brandPurple,
+                              contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 12,
+                              ),
+                            ),
+                            onChanged: (value) {
+                              setState(() {
+                                selectedCampus = value;
+                              });
+                            },
+                            validator: (value) {
+                              if (value == null) {
+                                return "Select location";
+                              }
+                              return null;
+                            },
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 10),
 
-                  //membership info text
-                  Text(
+                  // membership info text
+                  const Text(
                     "Membership: Student · Education organization Workplace: Company / office · Employee membership",
                     style: TextStyle(
                       fontSize: 12,
@@ -351,235 +317,119 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   const SizedBox(height: 16),
 
-                  //full name & organization email
+                  // full name & organization email
                   Row(
                     children: [
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "Full name",
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: .bold,
-                                color: Color(0xFF1E1E1E),
-                              ),
+                        child: AppFormField(
+                          label: "Full name",
+                          child: TextFormField(
+                            controller: fullNameController,
+                            decoration: buildFieldDecoration(
+                              hintText: "Abc Xyz",
+                              brandPurple: _brandPurple,
                             ),
-                            _gap,
-                            TextFormField(
-                              controller: fullNameController,
-                              decoration: InputDecoration(
-                                hintText: "Abc Xyz",
-                                hintStyle: const TextStyle(
-                                  fontSize: 13,
-                                  color: Color(0xFF777777),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 14,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFD9D9D9),
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: BorderSide(color: _brandPurple),
-                                ),
-                              ),
-                              validator: (value) {
-                                if (value == null || value.trim().isEmpty) {
-                                  return "Enter full name";
-                                }
-                                return null;
-                              },
-                            ),
-                          ],
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "Enter full name";
+                              }
+                              return null;
+                            },
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "Organization email",
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: .bold,
-                                color: Color(0xFF1E1E1E),
-                              ),
+                        child: AppFormField(
+                          label: "Organization email",
+                          child: TextFormField(
+                            controller: emailController,
+                            keyboardType: TextInputType.emailAddress,
+                            decoration: buildFieldDecoration(
+                              hintText: "abc@softwarica.edu",
+                              brandPurple: _brandPurple,
                             ),
-                            _gap,
-                            TextFormField(
-                              controller: emailController,
-                              keyboardType: TextInputType.emailAddress,
-                              decoration: InputDecoration(
-                                hintText: "abc@softwarica.edu",
-                                hintStyle: const TextStyle(
-                                  fontSize: 13,
-                                  color: Color(0xFF777777),
-                                ),
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 14,
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFD9D9D9),
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: BorderSide(color: _brandPurple),
-                                ),
-                              ),
-                              validator: (value) {
-                                if (value == null || value.trim().isEmpty) {
-                                  return "Enter email";
-                                }
-                                return null;
-                              },
-                            ),
-                          ],
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return "Enter email";
+                              }
+                              return null;
+                            },
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 14),
 
-                  //password & confirm password
+                  // password & confirm password
                   Row(
                     children: [
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "Password",
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: .bold,
-                                color: Color(0xFF1E1E1E),
-                              ),
-                            ),
-                            _gap,
-                            TextFormField(
-                              controller: passwordController,
-                              obscureText: isObscurePassword,
-                              decoration: InputDecoration(
-                                hintText: "••••••••••••",
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 14,
-                                ),
-                                suffixIcon: IconButton(
-                                  onPressed: () {
-                                    setState(() {
-                                      isObscurePassword = !isObscurePassword;
-                                    });
-                                  },
-                                  icon: Icon(
-                                    isObscurePassword
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
-                                    size: 18,
-                                    color: const Color(0xFF666666),
-                                  ),
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFD9D9D9),
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: BorderSide(color: _brandPurple),
+                        child: AppFormField(
+                          label: "Password",
+                          child: TextFormField(
+                            controller: passwordController,
+                            obscureText: isObscurePassword,
+                            decoration: buildFieldDecoration(
+                              hintText: "••••••••••••",
+                              brandPurple: _brandPurple,
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    isObscurePassword = !isObscurePassword;
+                                  });
+                                },
+                                icon: Icon(
+                                  isObscurePassword
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  size: 18,
+                                  color: const Color(0xFF666666),
                                 ),
                               ),
-                              validator: (value) {
-                                if (value == null || value.length < 8) {
-                                  return "Min 8 chars";
-                                }
-                                return null;
-                              },
                             ),
-                          ],
+                            validator: (value) {
+                              if (value == null || value.length < 8) {
+                                return "Min 8 chars";
+                              }
+                              return null;
+                            },
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              "Confirm password",
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: .bold,
-                                color: Color(0xFF1E1E1E),
-                              ),
-                            ),
-                            _gap,
-                            TextFormField(
-                              controller: confirmPasswordController,
-                              obscureText: isObscureConfirm,
-                              decoration: InputDecoration(
-                                hintText: "••••••••••••",
-                                contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                  vertical: 14,
-                                ),
-                                suffixIcon: IconButton(
-                                  onPressed: () {
-                                    setState(() {
-                                      isObscureConfirm = !isObscureConfirm;
-                                    });
-                                  },
-                                  icon: Icon(
-                                    isObscureConfirm
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
-                                    size: 18,
-                                    color: const Color(0xFF666666),
-                                  ),
-                                ),
-                                border: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: const BorderSide(
-                                    color: Color(0xFFD9D9D9),
-                                  ),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: .circular(12),
-                                  borderSide: BorderSide(color: _brandPurple),
+                        child: AppFormField(
+                          label: "Confirm password",
+                          child: TextFormField(
+                            controller: confirmPasswordController,
+                            obscureText: isObscureConfirm,
+                            decoration: buildFieldDecoration(
+                              hintText: "••••••••••••",
+                              brandPurple: _brandPurple,
+                              suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    isObscureConfirm = !isObscureConfirm;
+                                  });
+                                },
+                                icon: Icon(
+                                  isObscureConfirm
+                                      ? Icons.visibility_off
+                                      : Icons.visibility,
+                                  size: 18,
+                                  color: const Color(0xFF666666),
                                 ),
                               ),
-                              validator: (value) {
-                                if (value != passwordController.text) {
-                                  return "Not matching";
-                                }
-                                return null;
-                              },
                             ),
-                          ],
+                            validator: (value) {
+                              if (value != passwordController.text) {
+                                return "Not matching";
+                              }
+                              return null;
+                            },
+                          ),
                         ),
                       ),
                     ],
@@ -591,7 +441,7 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   const SizedBox(height: 10),
 
-                  //terms checkbox
+                  // terms checkbox
                   Row(
                     children: [
                       SizedBox(
@@ -621,7 +471,7 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   const SizedBox(height: 16),
 
-                  //create account button
+                  // create account button
                   SizedBox(
                     width: double.infinity,
                     height: 52,
@@ -631,7 +481,7 @@ class _SignupPageState extends State<SignupPage> {
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: .circular(14),
+                          borderRadius: BorderRadius.circular(14),
                         ),
                       ),
                       onPressed: _signUp,
@@ -653,7 +503,7 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   const SizedBox(height: 14),
 
-                  //login link
+                  // login link
                   Center(
                     child: GestureDetector(
                       onTap: () {
@@ -665,13 +515,13 @@ class _SignupPageState extends State<SignupPage> {
                         );
                       },
                       child: RichText(
-                        text: TextSpan(
-                          style: const TextStyle(
+                        text: const TextSpan(
+                          style: TextStyle(
                             fontSize: 14,
                             color: Color(0xFF666666),
                           ),
                           children: [
-                            const TextSpan(text: "Already have an account? "),
+                            TextSpan(text: "Already have an account? "),
                             TextSpan(
                               text: "Login",
                               style: TextStyle(
@@ -686,7 +536,7 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   const SizedBox(height: 18),
 
-                  //admin invitation card
+                  // admin invitation card
                   GestureDetector(
                     onTap: () {
                       Navigator.pushReplacement(
@@ -701,9 +551,9 @@ class _SignupPageState extends State<SignupPage> {
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: _adminCardBg,
-                        borderRadius: .circular(14),
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                      child: Row(
+                      child: const Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Icon(
@@ -711,8 +561,8 @@ class _SignupPageState extends State<SignupPage> {
                             color: _brandPurple,
                             size: 22,
                           ),
-                          const SizedBox(width: 10),
-                          const Expanded(
+                          SizedBox(width: 10),
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -720,7 +570,7 @@ class _SignupPageState extends State<SignupPage> {
                                   "Have an admin invitation? Accept invitation",
                                   style: TextStyle(
                                     fontSize: 13,
-                                    fontWeight: .bold,
+                                    fontWeight: FontWeight.bold,
                                     color: Color(0xFF1E1E1E),
                                   ),
                                 ),
