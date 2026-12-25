@@ -1,182 +1,151 @@
-import 'package:findback/utils/my_snackbar_utils.dart';
+import 'package:findback/pages/home_page.dart';
+import 'package:findback/pages/message_page.dart';
+import 'package:findback/pages/notification_page.dart';
+import 'package:findback/pages/profile_page.dart';
+import 'package:findback/pages/reports_page.dart';
 import 'package:flutter/material.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
   @override
-  State<DashboardPage> createState() => _DashboardPageState();
+  State<DashboardPage> createState() => _Dashboard2PageState();
 }
 
-class _DashboardPageState extends State<DashboardPage> {
+class _Dashboard2PageState extends State<DashboardPage> {
   int _selectedIndex = 0;
 
-  static const Color _brandPurple = Color(0xFF6B4272);
-  static const Color _lightPurpleBg = Color(0xFFEAE3EE);
+  static const Color _brandPurple = Color(0xFF6B3FA0);
+  static const Color _softPurple = Color(0xFFEDE7F6);
+  static const Color _mutedText = Color(0xFF6E6E73);
+  static const Color _dotOrange = Color(0xFFF59E0B);
 
-  final List<String> _tabNames = const [
-    'Home',
-    'Reports',
-    'Messages',
-    'Notifications',
-    'Profile',
-  ];
-
-  final List<Widget> _pages = const [
-    Center(child: Text('Home')),
-    Center(child: Text('Reports')),
-    Center(child: Text('Messages')),
-    Center(child: Text('Notifications')),
-    Center(child: Text('Profile')),
+  final List<Widget> lstBottomScreen = [
+    const HomePage(),
+    const ReportsPage(),
+    const MessagePage(),
+    const NotificationPage(),
+    const ProfilePage(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Column(
-          children: [
-            // Top Logo & Notification Bell Header
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
+        titleSpacing: 16,
+        title: Row(
+          children: const [
+            Icon(Icons.center_focus_weak, color: _brandPurple, size: 28),
+            SizedBox(width: 8),
+            Text(
+              'FindBack',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1E1E1E),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(24),
+              onTap: () => setState(() => _selectedIndex = 3),
+              child: Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  const Row(
-                    children: [
-                      Icon(
-                        Icons.center_focus_weak,
-                        color: _brandPurple,
-                        size: 28,
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        'FindBack',
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1E1E1E),
-                        ),
-                      ),
-                    ],
-                  ),
                   Container(
-                    width: 42,
-                    height: 42,
+                    width: 44,
+                    height: 44,
                     decoration: const BoxDecoration(
-                      color: _lightPurpleBg,
+                      color: _softPurple,
                       shape: BoxShape.circle,
                     ),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        IconButton(
-                          padding: EdgeInsets.zero,
-                          onPressed: () {
-                            setState(() {
-                              _selectedIndex = 3; // jump to Notifications tab
-                            });
-                            showMySnackBar(
-                              context: context,
-                              message: 'Showing your notifications',
-                              icon: Icons.notifications_outlined,
-                            );
-                          },
-                          icon: const Icon(
-                            Icons.notifications_outlined,
-                            color: Color(0xFF1E1E1E),
-                            size: 22,
-                          ),
-                        ),
-                        Positioned(
-                          top: 10,
-                          right: 11,
-                          child: Container(
-                            width: 7,
-                            height: 7,
-                            decoration: const BoxDecoration(
-                              color: Color(0xFFE09F5A),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                      ],
+                    child: const Icon(
+                      Icons.notifications_none_rounded,
+                      color: Color(0xFF1E1E1E),
+                      size: 22,
+                    ),
+                  ),
+                  Positioned(
+                    top: 9,
+                    right: 11,
+                    child: Container(
+                      width: 8,
+                      height: 8,
+                      decoration: const BoxDecoration(
+                        color: _dotOrange,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-
-            // Active Tab Content (placeholder for now)
-            Expanded(
-              child: _pages[_selectedIndex],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
-
-      // Bottom Navigation Bar
-      bottomNavigationBar: NavigationBarTheme(
-        data: NavigationBarThemeData(
-          indicatorColor: _lightPurpleBg,
-          labelTextStyle: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.selected)) {
-              return const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: _brandPurple,
-              );
-            }
-            return const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.normal,
-              color: Color(0xFF666666),
-            );
-          }),
+      body: IndexedStack(index: _selectedIndex, children: lstBottomScreen),
+      bottomNavigationBar: Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: Color(0xFFF0F0F0), width: 1)),
         ),
         child: NavigationBar(
-          selectedIndex: _selectedIndex,
+          height: 72,
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.transparent,
-          elevation: 0,
+          indicatorColor: _softPurple,
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+          selectedIndex: _selectedIndex,
           onDestinationSelected: (index) {
             setState(() {
               _selectedIndex = index;
             });
-            showMySnackBar(
-              context: context,
-              message: 'Switched to ${_tabNames[index]}',
-            );
           },
           destinations: const [
             NavigationDestination(
-              icon: Icon(Icons.home_outlined, color: Color(0xFF666666)),
+              icon: Icon(Icons.home_outlined, color: _mutedText),
               selectedIcon: Icon(Icons.home_outlined, color: _brandPurple),
               label: 'Home',
             ),
             NavigationDestination(
-              icon: Icon(Icons.assignment_outlined, color: Color(0xFF666666)),
-              selectedIcon:
-                  Icon(Icons.assignment_outlined, color: _brandPurple),
+              icon: Icon(Icons.assignment_outlined, color: _mutedText),
+              selectedIcon: Icon(
+                Icons.assignment_outlined,
+                color: _brandPurple,
+              ),
               label: 'Reports',
             ),
             NavigationDestination(
-              icon: Icon(Icons.chat_bubble_outline, color: Color(0xFF666666)),
-              selectedIcon:
-                  Icon(Icons.chat_bubble_outline, color: _brandPurple),
+              icon: Icon(Icons.chat_bubble_outline_rounded, color: _mutedText),
+              selectedIcon: Icon(
+                Icons.chat_bubble_outline_rounded,
+                color: _brandPurple,
+              ),
               label: 'Messages',
             ),
             NavigationDestination(
-              icon:
-                  Icon(Icons.notifications_outlined, color: Color(0xFF666666)),
-              selectedIcon:
-                  Icon(Icons.notifications_outlined, color: _brandPurple),
+              icon: Icon(Icons.notifications_none_rounded, color: _mutedText),
+              selectedIcon: Icon(
+                Icons.notifications_none_rounded,
+                color: _brandPurple,
+              ),
               label: 'Notifications',
             ),
             NavigationDestination(
-              icon: Icon(Icons.person_outline, color: Color(0xFF666666)),
-              selectedIcon: Icon(Icons.person_outline, color: _brandPurple),
+              icon: Icon(Icons.person_outline_rounded, color: _mutedText),
+              selectedIcon: Icon(
+                Icons.person_outline_rounded,
+                color: _brandPurple,
+              ),
               label: 'Profile',
             ),
           ],
