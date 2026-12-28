@@ -1,8 +1,8 @@
-import 'package:findback/pages/home_page.dart';
-import 'package:findback/pages/message_page.dart';
-import 'package:findback/pages/notification_page.dart';
-import 'package:findback/pages/profile_page.dart';
-import 'package:findback/pages/reports_page.dart';
+import 'package:findback/bottom_pages/home_page.dart';
+import 'package:findback/bottom_pages/message_page.dart';
+import 'package:findback/bottom_pages/notification_page.dart';
+import 'package:findback/bottom_pages/profile_page.dart';
+import 'package:findback/bottom_pages/reports_page.dart';
 import 'package:flutter/material.dart';
 
 class DashboardPage extends StatefulWidget {

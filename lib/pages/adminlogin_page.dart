@@ -1,4 +1,4 @@
-import 'package:findback/pages/dashboard_page.dart';
+import 'package:findback/bottom_pages/dashboard_page.dart';
 import 'package:findback/pages/login_page.dart';
 import 'package:findback/widget/my_button_widget.dart';
 import 'package:flutter/material.dart';
