@@ -54,7 +54,7 @@ class Onboarding1Page extends StatelessWidget {
                       );
                     },
                     child: const Text(
-                      "SKip",
+                      "Skip",
                       style: TextStyle(fontSize: 15, color: Color(0xFF4A4A4A)),
                     ),
                   ),

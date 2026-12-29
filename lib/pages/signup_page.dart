@@ -1,5 +1,6 @@
 import 'package:findback/pages/adminlogin_page.dart';
 import 'package:findback/pages/login_page.dart';
+import 'package:findback/utils/my_snackbar_utils.dart';
 import 'package:findback/widget/app_form_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -77,10 +78,9 @@ class _SignupPageState extends State<SignupPage> {
   void _signUp() {
     if (!_globalkey.currentState!.validate()) return;
     if (!agreeTerms) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Please agree to the Terms of use and Privacy Policy"),
-        ),
+      showMySnackBar(
+        context: context,
+        message: "Please agree to the Terms of use and Privacy Policy",
       );
       return;
     }
