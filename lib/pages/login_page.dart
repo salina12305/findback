@@ -1,4 +1,5 @@
 import 'package:findback/bottom_pages/dashboard_page.dart';
+import 'package:findback/pages/adminlogin_page.dart';
 import 'package:findback/pages/signup_page.dart';
 import 'package:findback/widget/my_button_widget.dart';
 import 'package:flutter/material.dart';
@@ -263,12 +264,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                       onPressed: () {
-                        // Navigator.pushReplacement(
-                        //   context,
-                        //   MaterialPageRoute(
-                        //     builder: (context) => const AdminloginPage(),
-                        //   ),
-                        // );
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AdminloginPage(),
+                          ),
+                        );
                       },
                       child: const Text(
                         "Admin Sign In",

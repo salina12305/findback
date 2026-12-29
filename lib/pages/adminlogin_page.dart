@@ -1,3 +1,4 @@
+import 'package:findback/admin_bottom_pages%20/admin_dashboard_page.dart';
 import 'package:findback/bottom_pages/dashboard_page.dart';
 import 'package:findback/pages/login_page.dart';
 import 'package:findback/widget/my_button_widget.dart';
@@ -35,7 +36,7 @@ class _AdminloginPageState extends State<AdminloginPage> {
     if (!_globalkey.currentState!.validate()) return;
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (context) => const DashboardPage()),
+      MaterialPageRoute(builder: (context) => const AdminDashboardPage()),
     );
   }
 
