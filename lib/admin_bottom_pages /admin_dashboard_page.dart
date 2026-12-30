@@ -1,5 +1,5 @@
 import 'package:findback/admin_bottom_pages%20/admin_claims_page.dart';
-import 'package:findback/admin_bottom_pages%20/admin_home_page%20copy.dart';
+import 'package:findback/admin_bottom_pages%20/admin_home_page.dart';
 import 'package:findback/admin_bottom_pages%20/admin_notification_page.dart';
 import 'package:findback/admin_bottom_pages%20/admin_profile_page.dart';
 import 'package:findback/admin_bottom_pages%20/admin_reports_page.dart';
