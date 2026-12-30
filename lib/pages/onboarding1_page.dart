@@ -1,6 +1,7 @@
 import 'package:findback/pages/login_page.dart';
 import 'package:findback/pages/onboarding2_page.dart';
 import 'package:findback/widget/my_button_widget.dart';
+import 'package:findback/widget/item_photo_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
@@ -80,13 +81,10 @@ class Onboarding1Page extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.asset(
-                                'assets/images/key.jpg',
-                                height: 135,
-                                width: double.infinity,
-                              ),
+                            ItemPhotoWidget(
+                              imagePath: 'assets/images/key.jpg',
+                              height: 135,
+                              width: double.infinity,
                             ),
                             const SizedBox(height: 10),
                             Container(
@@ -131,13 +129,10 @@ class Onboarding1Page extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: Image.asset(
-                                'assets/images/bag.jpg',
-                                height: 135,
-                                width: double.infinity,
-                              ),
+                            ItemPhotoWidget(
+                              imagePath: 'assets/images/bag.jpg',
+                              height: 135,
+                              width: double.infinity,
                             ),
                             const SizedBox(height: 10),
                             Container(

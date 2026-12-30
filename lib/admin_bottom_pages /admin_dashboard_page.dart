@@ -42,10 +42,10 @@ class _Dashboard2PageState extends State<AdminDashboardPage> {
         automaticallyImplyLeading: false,
         titleSpacing: 16,
         title: Row(
-          children: const [
-            Icon(Icons.center_focus_weak, color: _brandPurple, size: 28),
-            SizedBox(width: 8),
-            Text(
+          children: [
+            Image.asset('assets/images/logo.jpg', width: 28, height: 28),
+            const SizedBox(width: 8),
+            const Text(
               'FindBack',
               style: TextStyle(
                 fontSize: 22,
